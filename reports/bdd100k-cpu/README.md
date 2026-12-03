@@ -28,3 +28,17 @@ The four images were selected because the benchmark recorded zero matches at 0.2
 Reference boxes appeared aligned in these examples. This targeted check found no obvious systematic coordinate shift in the four frames. It does not validate every annotation or quantify which failure mode dominates. The published recall applies to this detector, matching procedure, and score thresholds.
 
 A follow-up experiment can report recall by reference-box height and time of day, then compare the same frozen images with a higher-resolution detector. Holding the images and matching rule fixed allows a direct comparison of recall and CPU latency.
+
+[Run summary and exact counts](summary.json)
+
+![Recall by time of day and confidence threshold](recall_by_timeofday.svg)
+
+The chart uses a 0–6% axis to make the main groups readable. The seven-reference undefined group remains in the summary.
+
+## Next experiment: full frame vs. overlapping tiles
+
+The [experiment script](../../experiments/bdd100k_size_ablation.py) compares both modes with the same SSDLite320 weights and frames. The first run selects up to 100 images each from daytime, night, and dawn/dusk by a deterministic filename hash, including images with no pedestrian boxes. This balanced pilot has a different scene mix from the full original validation run. Set `per_condition=None` to evaluate every labeled frame.
+
+Four overlapping crops cover the frame. Each crop spans 60% of the original width and height. Predicted boxes are mapped back to the full frame and merged with NMS at IoU 0.50. Both modes use one-to-one matching at IoU 0.50 and scores of 0.25, 0.50, and 0.75. Recall is grouped by reference-box height in original pixels, with counts for each group. CPU latency includes tensor preparation, model calls, and box handling. It excludes disk decoding and metric scoring.
+
+The script saves selected frame IDs, per-image counts, a JSON summary and the recall-by-height plot. This experiment has passed a local software smoke check with synthetic frames. BDD100K results are pending.

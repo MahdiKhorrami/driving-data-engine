@@ -1,17 +1,26 @@
 # Driving Data Engine
 
-An automotive ML engineering project for deploying a vision-language model,
-generating proposed bounding-box labels, reviewing them, training a smaller
-detector, and measuring annotation quality alongside serving performance.
+Automotive computer vision experiments for pedestrian detection, with a pipeline for model-assisted annotation, human review, detector training, and serving benchmarks.
 
-**Engineering question:** Can open-model annotations become useful training data
-after human review, and how do serving settings trade quality for GPU resources?
+I benchmarked a pretrained SSDLite detector on **10,000 labeled BDD100K driving images** on an RWTH Jupyter CPU. The evaluation took **18.9 minutes**. Median model latency was **71.8 ms**, with **82.7 ms at p95**. At a confidence threshold of 0.25, the detector matched **632 of 13,425** pedestrian boxes at IoU 0.50.
 
-**Current status:** The data, HTTP integration, evaluation, review, caching and
-benchmark-accounting code has local automated checks. The included demo is
-explicitly synthetic. Real BDD100K inference, detector experiments and GPU
-benchmarks are pending; no model accuracy, speedup or labeling-time saving is
-claimed. See [validation status](docs/VALIDATION.md).
+## Experiments and results
+
+| Experiment | What I tested | Result |
+| --- | --- | --- |
+| [Penn-Fudan CPU pilot](reports/penn-fudan-cpu) | Pretrained SSDLite on 170 street and campus images | 89.4% recall and 88.3% precision at score 0.50. The report records a discrepancy between the mask-derived box count and the publisher's dataset description. |
+| [BDD100K CPU benchmark](reports/bdd100k-cpu) | Same detector on 10,000 driving images across lighting conditions | 4.71% recall and 45.05% precision at score 0.25. Daytime recall was 5.03% and nighttime recall was 3.78%. |
+| [BDD100K failure inspection](reports/bdd100k-cpu#spot-check) | Inspected reference and predicted boxes on four selected daytime and nighttime misses | No obvious coordinate shift in those frames. Predictions were sometimes loose or overlapping, and two frames had no visible person prediction at score 0.10. |
+| [Full frame vs. overlapping tiles](reports/bdd100k-cpu#next-experiment-full-frame-vs-overlapping-tiles) | Paired recall and CPU latency comparison with the same model weights, grouped by pedestrian height | Experiment code is ready. BDD100K results are pending. |
+
+![BDD100K pedestrian recall by confidence threshold and time of day](reports/bdd100k-cpu/recall_by_timeofday.svg)
+
+Across BDD100K, raising the threshold from **0.25 to 0.50** increased precision from **45.05% to 68.50%** and reduced recall from **4.71% to 1.77%**. The four overlays motivated the next test. Tiling makes small pedestrians occupy more of the model input, while extra forward passes and merging add CPU cost. The next experiment measures both effects on the same frames.
+
+The repository also contains the dataset validation, VLM annotation client, CVAT review, and PyTorch training pipeline. The CPU training lifecycle was checked with synthetic fixtures. Real Qwen serving, GPU benchmarks, and the generated-versus-reviewed training comparison remain pending. [Validation details](docs/VALIDATION.md)
+
+<details>
+<summary>Architecture, reproducibility, and setup</summary>
 
 ## The workflow
 
@@ -169,3 +178,5 @@ Workflow presence is not a claim that remote GitHub Actions has passed.
 - [Third-party resources and attribution](THIRD_PARTY.md)
 
 Code is MIT licensed. Dataset and model terms remain their publishers' own.
+
+</details>

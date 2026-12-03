@@ -1,0 +1,171 @@
+{
+  "dataset": "dgural/bdd100k",
+  "revision": "c2e7f266756bcd07b87f1a45a35937c8eac20241",
+  "samples_loaded": 10000,
+  "images_evaluated": 10000,
+  "model": "SSDLite320 MobileNetV3 Large COCO_V1",
+  "device": "cpu",
+  "torch": "2.4.1+cpu",
+  "torchvision": "0.19.1+cpu",
+  "platform": "Linux-5.14.0-741.28.1.el9_9.x86_64-x86_64-with-glibc2.31",
+  "torch_threads": 32,
+  "iou_threshold": 0.5,
+  "run_seconds": 1132.3062485590053,
+  "model_latency_ms": {
+    "p50": 71.83209449794958,
+    "p95": 82.72572370115086
+  },
+  "results": [
+    {
+      "timeofday": "all",
+      "threshold": 0.25,
+      "images": 10000,
+      "tp": 632,
+      "fp": 771,
+      "fn": 12793,
+      "precision": 0.4504632929436921,
+      "recall": 0.04707635009310987
+    },
+    {
+      "timeofday": "all",
+      "threshold": 0.5,
+      "images": 10000,
+      "tp": 237,
+      "fp": 109,
+      "fn": 13188,
+      "precision": 0.684971098265896,
+      "recall": 0.0176536312849162
+    },
+    {
+      "timeofday": "all",
+      "threshold": 0.75,
+      "images": 10000,
+      "tp": 130,
+      "fp": 29,
+      "fn": 13295,
+      "precision": 0.8176100628930818,
+      "recall": 0.00968342644320298
+    },
+    {
+      "timeofday": "dawn/dusk",
+      "threshold": 0.25,
+      "images": 778,
+      "tp": 45,
+      "fp": 66,
+      "fn": 1015,
+      "precision": 0.40540540540540543,
+      "recall": 0.04245283018867924
+    },
+    {
+      "timeofday": "dawn/dusk",
+      "threshold": 0.5,
+      "images": 778,
+      "tp": 19,
+      "fp": 6,
+      "fn": 1041,
+      "precision": 0.76,
+      "recall": 0.017924528301886792
+    },
+    {
+      "timeofday": "dawn/dusk",
+      "threshold": 0.75,
+      "images": 778,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1050,
+      "precision": 1.0,
+      "recall": 0.009433962264150943
+    },
+    {
+      "timeofday": "daytime",
+      "threshold": 0.25,
+      "images": 5258,
+      "tp": 477,
+      "fp": 528,
+      "fn": 8999,
+      "precision": 0.4746268656716418,
+      "recall": 0.05033769523005487
+    },
+    {
+      "timeofday": "daytime",
+      "threshold": 0.5,
+      "images": 5258,
+      "tp": 173,
+      "fp": 74,
+      "fn": 9303,
+      "precision": 0.7004048582995951,
+      "recall": 0.018256648374841707
+    },
+    {
+      "timeofday": "daytime",
+      "threshold": 0.75,
+      "images": 5258,
+      "tp": 94,
+      "fp": 19,
+      "fn": 9382,
+      "precision": 0.831858407079646,
+      "recall": 0.009919797382861967
+    },
+    {
+      "timeofday": "night",
+      "threshold": 0.25,
+      "images": 3929,
+      "tp": 109,
+      "fp": 176,
+      "fn": 2773,
+      "precision": 0.3824561403508772,
+      "recall": 0.037820957668285915
+    },
+    {
+      "timeofday": "night",
+      "threshold": 0.5,
+      "images": 3929,
+      "tp": 44,
+      "fp": 29,
+      "fn": 2838,
+      "precision": 0.6027397260273972,
+      "recall": 0.015267175572519083
+    },
+    {
+      "timeofday": "night",
+      "threshold": 0.75,
+      "images": 3929,
+      "tp": 25,
+      "fp": 10,
+      "fn": 2857,
+      "precision": 0.7142857142857143,
+      "recall": 0.008674531575294934
+    },
+    {
+      "timeofday": "undefined",
+      "threshold": 0.25,
+      "images": 35,
+      "tp": 1,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.5,
+      "recall": 0.14285714285714285
+    },
+    {
+      "timeofday": "undefined",
+      "threshold": 0.5,
+      "images": 35,
+      "tp": 1,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.14285714285714285
+    },
+    {
+      "timeofday": "undefined",
+      "threshold": 0.75,
+      "images": 35,
+      "tp": 1,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.14285714285714285
+    }
+  ]
+}
+
