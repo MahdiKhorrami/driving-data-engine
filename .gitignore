@@ -1,0 +1,29 @@
+# Local data, weights, credentials and run artifacts
+.env
+.env.*
+!.env.example
+.venv*/
+venv/
+data/
+runs/
+models/
+checkpoints/
+hf-cache/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.sqlite*
+*.log
+# Python/build/editor artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.DS_Store
+.ipynb_checkpoints/
+.idea/
+.vscode/
