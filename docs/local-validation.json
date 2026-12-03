@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-12-03T13:21:09.224533+00:00",
+  "python": "3.12.16",
+  "platform": "win32",
+  "unit_and_integration_tests": {
+    "run": 107,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_syntax_files": 24,
+  "notebook_syntax_checks": 1,
+  "local_document_links": "passed",
+  "packages": {
+    "Pillow": "12.3.0",
+    "torch": "2.4.1+cpu",
+    "torchvision": "0.19.1+cpu",
+    "numpy": "1.26.4",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "httpx": "0.29.0"
+  },
+  "cuda_available": false,
+  "detector_checks": [
+    "actual CPU forward/backward update",
+    "checkpoint reload",
+    "one epoch train then resume through epoch two",
+    "source-disjoint holdout prediction"
+  ],
+  "dataset_scope": "Authored synthetic fixtures only; no real BDD100K inference/training metrics",
+  "model_server_scope": "In-process controlled HTTP responses; actual Qwen inference not run",
+  "gpu_benchmark": "not run",
+  "docker_runtime": "not run; local daemon unavailable",
+  "github_actions": "not run remotely"
+}

@@ -1,0 +1,18 @@
+services:
+  annotation-api:
+    build: .
+    entrypoint: ["uvicorn", "dde.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DDE_IMAGES_ROOT: /data/images
+      DDE_BASE_URL: ${DDE_BASE_URL:-http://host.docker.internal:8000/v1}
+      DDE_MODEL: ${DDE_MODEL:-Qwen/Qwen2.5-VL-7B-Instruct}
+      DDE_MODEL_REVISION: ${DDE_MODEL_REVISION:?set an immutable model revision}
+      DDE_DEPLOYMENT_ID: ${DDE_DEPLOYMENT_ID:?set an immutable serving configuration identifier}
+      DDE_API_TOKEN: ${DDE_API_TOKEN:?set a local API token}
+      DDE_UPSTREAM_API_KEY: ${DDE_UPSTREAM_API_KEY:-}
+    volumes:
+      - "${DDE_HOST_IMAGES_ROOT:?set the host BDD image root}:/data/images:ro"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

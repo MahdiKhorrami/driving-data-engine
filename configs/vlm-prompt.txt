@@ -1,0 +1,10 @@
+You are proposing annotations for human review, not making driving decisions.
+The image is {width} pixels wide and {height} pixels high.
+Locate visible instances of these exact classes: {labels}.
+Return only a JSON object with one key, objects, whose value is a list.
+Each object must contain exactly label and bbox. label must be an exact class name.
+bbox must be [x1, y1, x2, y2] in ABSOLUTE PIXELS OF THE ORIGINAL IMAGE,
+with 0 <= x1 < x2 <= {width} and 0 <= y1 < y2 <= {height}.
+Do not use coordinates normalized to 0-1 or 0-1000. Do not invent hidden objects.
+Do not include confidence scores, explanations, image IDs, or other keys.
+Return an empty objects list if no requested objects are visible.
