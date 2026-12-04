@@ -14,8 +14,7 @@ is not a calibrated detection confidence; this adapter rejects such scores.
 ## Start the upstream GPU server
 
 Use a separate Linux GPU environment. The project requires Python 3.11 or newer.
-The user's existing Python 3.9 notebook cannot install this package; select a
-Python 3.11/3.12 university profile or create a fresh environment. A compatible
+Use Python 3.11 or 3.12 for the project. A compatible
 CPU environment supports the core data workflow and tests, but is not the
 target for this 7B serving run.
 Choose a GPU and image-token budget after measuring memory; no hardware fit or

@@ -1,6 +1,6 @@
 # Penn-Fudan pedestrian detection benchmark
 
-Mahdi Khorrami ran pretrained TorchVision SSDLite320 MobileNetV3 Large (COCO weights) on 170 Penn-Fudan images in RWTH Jupyter using PyTorch 2.4.1+cpu and TorchVision 0.19.1+cpu. The notebook did not record the CPU model or thread count.
+Pretrained SSDLite320 MobileNetV3 Large (COCO weights) was evaluated on 170 Penn-Fudan images using PyTorch 2.4.1+cpu and TorchVision 0.19.1+cpu.
 
 | Score threshold | Precision | Recall | Matched | Unmatched predictions | Missed |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -16,4 +16,4 @@ CPU model-call latency was **71.9 ms p50** and **80.8 ms p95** over 170 single-i
 
 The notebook converted each nonzero mask ID into a bounding rectangle and matched person predictions in descending score order, one-to-one at IoU 0.50. The 423 boxes are the count produced by that procedure on the downloaded files. The [dataset page](https://www.cis.upenn.edu/~jshi/ped_html/) separately describes 345 labeled pedestrians. Treat this as a benchmark of the supplied masks and document or reconcile that count difference before comparing with published Penn-Fudan results.
 
-[Per-image measurements](per_image.csv) include three score thresholds per image. Latency is repeated across those three rows because they use the same forward pass. GPU serving and BDD100K evaluation remain future experiments.
+[Per-image measurements](per_image.csv) include three score thresholds per image. Latency is repeated across those three rows because they use the same forward pass.

@@ -86,12 +86,10 @@ does not describe the remote inference server.
 
 ## Environments and deployment
 
-Use a fresh Python **3.11 or 3.12** environment for core/API tools. The user's
-existing Python 3.9 notebook cannot install this package; switch to an available
-Python 3.11 profile or create a separate environment. Keep detector training in
+Use Python **3.11 or 3.12** for the core package and API. Keep detector training in
 `.venv-train`, with the pinned Torch 2.4.1 / TorchVision 0.19.1 pair and NumPy
 below 2. The VLM server has its own Linux GPU container and dependency stack;
-do not install vLLM into the training or university notebook environment.
+do not install vLLM into the training environment.
 
 The optional API accepts a canonical image record and reads images only from
 `DDE_IMAGES_ROOT`. It does not accept arbitrary remote image URLs. API access

@@ -12,7 +12,8 @@ it is not a completed automotive model benchmark.
 | Fixed-IoU metrics and human-review import/export | Automated positive and negative cases, including empty reviewed images |
 | FastAPI facade | Local TestClient checks; not a production deployment |
 | Detector training and checkpoint prediction | Local CPU smoke checks; see local validation record for execution status |
-| BDD100K model annotation quality | **Not run** |
+| BDD100K SSDLite CPU benchmark | [10,000-image run](../reports/bdd100k-cpu) |
+| BDD100K VLM annotation quality | Pending |
 | Generated vs reviewed detector experiment | **Not run** |
 | GPU serving, memory, utilization and concurrency measurements | **Not run** |
 | Docker image build/run | **Not run locally:** Docker daemon is unavailable |
