@@ -210,6 +210,19 @@ def run_size_experiment(labeled, output_dir, *, per_condition=100,
     return summary
 
 
+def plot_saved_results(output_dir):
+    """Rebuild the figure from summary.json without running inference again."""
+    output = Path(output_dir)
+    summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+    counts = {
+        (row["mode"], row["timeofday"], row["threshold"], row["height"]):
+        [row["matched"], row["reference_boxes"]]
+        for row in summary["recall_by_height"]
+    }
+    _plot(counts, output)
+    return output / "recall_by_height.png"
+
+
 def _plot(counts, output):
     figure, ax = plt.subplots(figsize=(8, 4.5))
     positions = np.arange(len(HEIGHT_BANDS))
@@ -218,7 +231,8 @@ def _plot(counts, output):
         percentages = [100 * hit / n if n else np.nan for hit, n in values]
         ax.bar(positions + offset, percentages, width=0.35, label=mode.replace("_", " "))
     supports = [counts["full_frame", "overall", 0.25, band][1] for band in HEIGHT_BANDS]
-    ax.set_xticks(positions, [f"{band}\nn={n:,}" for band, n in zip(HEIGHT_BANDS, supports)])
+    ax.set_xticks(positions)
+    ax.set_xticklabels([f"{band}\nn={n:,}" for band, n in zip(HEIGHT_BANDS, supports)])
     ax.set(xlabel="Reference box height in original frame", ylabel="Recall (%)",
            title="BDD100K paired evaluation · score ≥ 0.25 · IoU ≥ 0.50", ylim=(0, 100))
     ax.legend()
