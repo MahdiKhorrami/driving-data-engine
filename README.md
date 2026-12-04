@@ -1,6 +1,12 @@
 # Driving Data Engine
 
-Automotive perception experiments and tooling for dataset validation, model-assisted labeling, and detector evaluation.
+Driving Data Engine is an automotive computer vision project that evaluates how reliably lightweight detectors find pedestrians in dashcam footage. The central question is practical: **where does pedestrian detection break down, and how much extra CPU time is worth spending to recover missed detections?**
+
+The project starts with a pretrained SSDLite detector and benchmarks it on 10,000 BDD100K validation frames. It measures precision and recall at fixed box overlap, breaks down recall by lighting conditions, and inspects missed detections. A follow-up experiment compares full-frame inference with overlapping crops on the same images to test whether crops help detect small pedestrians.
+
+The repository also includes tools for validating dataset splits and bounding boxes, reviewing model-generated labels in CVAT, and training and evaluating a PyTorch detector. The results below cover the completed CPU experiments.
+
+## Experiments and results
 
 | Experiment | Result |
 | --- | --- |
